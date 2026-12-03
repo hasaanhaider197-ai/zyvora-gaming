@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYVORA OPEN WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial}
+#ui{position:absolute;top:12px;left:12px;color:white;z-index:5}
+#ui h2{margin:0 0 5px;text-shadow:1px 2px 4px black}
+#ui p{margin:4px;text-shadow:1px 2px 4px black}
+#home{color:white;background:#17233c;padding:9px 14px;border-radius:7px;text-decoration:none;display:inline-block;margin-top:8px}
+#controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;pointer-events:none}
+.pad{display:grid;grid-template-columns:55px 55px 55px;grid-template-rows:55px 55px;gap:5px;pointer-events:auto}
+button{border:1px solid #ffffff88;background:#14243bc9;color:white;border-radius:12px;font-size:21px;touch-action:none}
+button:active{background:#168cce}
+#up{grid-column:2}
+#left{grid-column:1;grid-row:2}
+#down{grid-column:2;grid-row:2}
+#right{grid-column:3;grid-row:2}
+#run{width:75px;height:65px;pointer-events:auto;align-self:end;font-size:14px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#101b2c;color:white;z-index:10}
+</style>
+</head>
+<body>
+<div id="loading">Loading ZYVORA OPEN WORLD...</div>
+
+<div id="ui">
+<h2>🎮 ZYVORA OPEN WORLD</h2>
+<p>Explore the city!</p>
+<p id="status">Ready</p>
+<a id="home" href="index.html">← Home</a>
+</div>
+
+<div id="controls">
+<div class="pad">
+<button id="up">▲</button>
+<button id="left">◀</button>
+<button id="down">▼</button>
+<button id="right">▶</button>
+</div>
+<button id="run">RUN</button>
+</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0x87ceeb,45,180);
+
+const camera=new THREE.PerspectiveCamera(
+70,window.innerWidth/window.innerHeight,0.1,300
+);
+camera.position.set(0,6,10);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(30,50,20);
+sun.castShadow=true;
+scene.add(sun);
+
+function material(color){
+return new THREE.MeshStandardMaterial({color});
+}
+
+function cube(x,y,z,w,h,d,color){
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),material(color)
+);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+scene.add(m);
+return m;
+}
+
+// Ground
+const ground=cube(0,-0.5,0,200,1,200,0x48934c);
+
+// Roads
+for(let i=-80;i<=80;i+=40){
+cube(i,0.02,0,10,0.08,200,0x333943);
+cube(0,0.03,i,200,0.08,10,0x333943);
+}
+
+// Road markings
+for(let i=-90;i<=90;i+=10){
+cube(i,0.09,0,0.25,0.03,2,0xf4e8a0);
+cube(0,0.09,i,2,0.03,0.25,0xf4e8a0);
+}
+
+// Buildings
+const colors=[
+0x8796ae,0xb9a38d,0x718da7,
+0xd3c5a5,0x899e9a,0x8d83a8
+];
+
+for(let x=-80;x<=80;x+=20){
+for(let z=-80;z<=80;z+=20){
+if(Math.abs(x)<12 || Math.abs(z)<12)continue;
+const w=9+Math.random()*3;
+const h=8+Math.random()*24;
+const d=9+Math.random()*3;
+cube(x,h/2,z,w,h,d,
+colors[Math.floor(Math.random()*colors.length)]);
+}
+}
+
+// Trees
+function tree(x,z){
+cube(x,2,z,0.7,4,0.7,0x71482c);
+const leaves=cube(x,5,z,3.5,3.5,3.5,0x18763b);
+}
+for(let x=-85;x<=85;x+=15){
+for(let z=-85;z<=85;z+=15){
+if(Math.abs(x)>15&&Math.abs(z)>15&&Math.random()>.45){
+tree(x,z);
+}
+}
+}
+
+// Player
+const player=new THREE.Group();
+const body=cube(0,1,0,1,1.8,0.7,0x1679ed);
+body.position.y=1;
+const head=new THREE.Mesh(
+new THREE.SphereGeometry(0.38,16,16),
+material(0xffc99b)
+);
+head.position.y=2.15;
+player.add(head);
+player.add(body);
+scene.add(player);
+
+// Player starting position
+player.position.set(0,0,0);
+
+// Controls
+const keys={};
+const directions={up:false,down:false,left:false,right:false,run:false};
+
+window.addEventListener('keydown',e=>{
+keys[e.key.toLowerCase()]=true;
+});
+window.addEventListener('keyup',e=>{
+keys[e.key.toLowerCase()]=false;
+});
+
+function touchButton(id,key){
+const el=document.getElementById(id);
+el.addEventListener('pointerdown',e=>{
+e.preventDefault();directions[key]=true;
+});
+['pointerup','pointercancel','pointerleave'].forEach(type=>{
+el.addEventListener(type,()=>directions[key]=false);
+});
+}
+touchButton('up','up');
+touchButton('down','down');
+touchButton('left','left');
+touchButton('right','right');
+touchButton('run','run');
+
+let angle=0;
+const clock=new THREE.Clock();
+
+function animate(){
+requestAnimationFrame(animate);
+const dt=Math.min(clock.getDelta(),0.05);
+
+const forward=
+keys['w']||keys['arrowup']||directions.up;
+const backward=
+keys['s']||keys['arrowdown']||directions.down;
+const left=
+keys['a']||keys['arrowleft']||directions.left;
+const right=
+keys['d']||keys['arrowright']||directions.right;
+
+const running=keys['shift']||directions.run;
+const speed=running?12:6;
+
+let moveX=0,moveZ=0;
+if(forward)moveZ-=1;
+if(backward)moveZ+=1;
+if(left)moveX-=1;
+if(right)moveX+=1;
+
+if(moveX||moveZ){
+const length=Math.hypot(moveX,moveZ);
+moveX/=length;moveZ/=length;
+
+player.position.x+=moveX*speed*dt;
+player.position.z+=moveZ*speed*dt;
+
+angle=Math.atan2(moveX,moveZ);
+player.rotation.y=angle;
+}
+
+player.position.x=THREE.MathUtils.clamp(player.position.x,-94,94);
+player.position.z=THREE.MathUtils.clamp(player.position.z,-94,94);
+
+// Follow camera
+const target=new THREE.Vector3(
+player.position.x+Math.sin(angle)*7,
+5,
+player.position.z+Math.cos(angle)*7
+);
+camera.position.lerp(target,0.08);
+camera.lookAt(
+player.position.x,1.5,player.position.z
+);
+
+document.getElementById('status').textContent=
+running?'Running':'Walking / Exploring';
+
+renderer.render(scene,camera);
+}
+
+window.addEventListener('resize',()=>{
+camera.aspect=window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+document.getElementById('loading').style.display='none';
+animate();
+</script>
+</body>
+</html>
