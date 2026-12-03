@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYVORA GAMING</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b16;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ background:#101529;border-bottom:1px solid #252d48;
+}
+.logo{font-size:26px;font-weight:900;color:#55d6ff}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{
+ text-align:center;padding:90px 20px 75px;
+ background:radial-gradient(ellipse at top,#263a70,#080b16 70%);
+}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:10px}
+.hero h1 span{color:#55d6ff}
+.hero p{color:#bdc7df;font-size:17px}
+.btn{
+ display:inline-block;background:#45caff;color:#07101d;
+ padding:13px 25px;border-radius:8px;
+ text-decoration:none;font-weight:bold;margin-top:15px;
+}
+section{padding:45px 7%}
+.section-title{font-size:28px}
+.games{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px;
+}
+.card{
+ background:#151c32;border:1px solid #293653;
+ border-radius:14px;overflow:hidden;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#55d6ff}
+.art{
+ height:155px;display:grid;place-items:center;
+ font-size:65px;
+ background:linear-gradient(135deg,#263d72,#15203d);
+}
+.card:nth-child(2) .art{background:linear-gradient(135deg,#633d78,#20234d)}
+.card:nth-child(3) .art{background:linear-gradient(135deg,#176b70,#172c4c)}
+.card:nth-child(4) .art{background:linear-gradient(135deg,#76502b,#30203e)}
+.info{padding:18px}
+.info p{color:#aebbd5;line-height:1.5}
+.play{
+ border:0;border-radius:7px;padding:10px 17px;
+ background:#45caff;color:#07101d;font-weight:bold;
+ cursor:pointer;
+}
+.status{color:#80e6a2;font-size:12px}
+footer{
+ text-align:center;padding:28px;color:#8794ad;
+ border-top:1px solid #252d48;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🎮 ZYVORA</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#games">Games</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>WELCOME TO <span>ZYVORA</span></h1>
+ <p>Your Gaming Universe. Discover and play games.</p>
+ <a class="btn" href="#games">EXPLORE GAMES</a>
+</div>
+
+<section id="games">
+ <h2 class="section-title">🔥 ALL GAMES</h2>
+ <div class="games">
+
+  <div class="card">
+   <div class="art">🌆</div>
+   <div class="info">
+    <h3>Open World</h3>
+    <p>Explore a huge world, discover places and complete missions.</p>
+    <span class="status">Coming Soon</span><br><br>
+    <button class="play" onclick="comingSoon()">Play Game</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="art">🏎️</div>
+   <div class="info">
+    <h3>Racing Game</h3>
+    <p>Get ready for exciting racing adventures.</p>
+    <span class="status">Coming Soon</span><br><br>
+    <button class="play" onclick="comingSoon()">Play Game</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="art">⚽</div>
+   <div class="info">
+    <h3>Football Game</h3>
+    <p>Enjoy football challenges and matches.</p>
+    <span class="status">Coming Soon</span><br><br>
+    <button class="play" onclick="comingSoon()">Play Game</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="art">🗺️</div>
+   <div class="info">
+    <h3>Adventure Game</h3>
+    <p>Explore new places and enjoy exciting adventures.</p>
+    <span class="status">Coming Soon</span><br><br>
+    <button class="play" onclick="comingSoon()">Play Game</button>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 ZYVORA GAMING</p>
+ <p>Made for gamers, everywhere.</p>
+</footer>
+
+<script>
+function comingSoon(){
+ alert("This game is coming soon to ZYVORA GAMING!");
+}
+</script>
+
+</body>
+</html>
